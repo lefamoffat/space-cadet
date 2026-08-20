@@ -1,7 +1,19 @@
 export type Operation = "add" | "sub" | "mul" | "div" | "mixed";
 export type RankId = 1 | 2 | 3 | 4 | 5 | 6;
-export type PlayMode = "mission" | "free" | "speed" | "practice" | "flash";
-export type GameId = "alley" | "hopper" | "warp";
+
+export enum PlayMode {
+  Mission = "mission",
+  Free = "free",
+  Speed = "speed",
+  Practice = "practice",
+  Flash = "flash",
+}
+
+export enum GameId {
+  Alley = "alley",
+  Hopper = "hopper",
+  Warp = "warp",
+}
 export type Screen =
   | "title"
   | "hub"

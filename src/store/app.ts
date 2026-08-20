@@ -8,15 +8,16 @@ import {
   missionById,
 } from "@/game/curriculum";
 import { DEFAULT_SAVE, loadSave, writeSave } from "@/game/save";
-import type {
+import {
   GameId,
-  Operation,
-  RankId,
-  RunConfig,
-  RunResult,
-  SaveData,
-  Screen,
+  type Operation,
+  type RankId,
+  type RunConfig,
+  type RunResult,
+  type SaveData,
+  type Screen,
 } from "@/game/types";
+import { trackPlay } from "@/lib/analytics";
 
 interface AppState {
   screen: Screen;
@@ -44,7 +45,7 @@ export const useApp = create<AppState>((set, get) => ({
   result: null,
   setupRank: 1,
   setupOp: "add",
-  setupGame: "alley",
+  setupGame: GameId.Alley,
   go: (screen) => set({ screen }),
   hydrate: () => set({ save: loadSave() }),
   setSave: (patch) => {
@@ -59,31 +60,33 @@ export const useApp = create<AppState>((set, get) => ({
   startMission: (id) => {
     const m = missionById(id);
     if (!m) return;
-    set({ run: configForMission(m, get().save.settings.hints), screen: "play", result: null });
+    const run = configForMission(m, get().save.settings.hints);
+    trackPlay(run);
+    set({ run, screen: "play", result: null });
   },
   startFree: () => {
     const { setupRank, setupOp, setupGame, save } = get();
-    set({
-      run: configFree(setupRank, setupOp, save.settings.hints, setupGame),
-      screen: "play",
-      result: null,
-    });
+    const run = configFree(setupRank, setupOp, save.settings.hints, setupGame);
+    trackPlay(run);
+    set({ run, screen: "play", result: null });
   },
   startSpeed: () => {
     const { setupRank, setupOp, setupGame, save } = get();
-    set({
-      run: configSpeed(setupRank, setupOp, save.settings.hints, setupGame),
-      screen: "play",
-      result: null,
-    });
+    const run = configSpeed(setupRank, setupOp, save.settings.hints, setupGame);
+    trackPlay(run);
+    set({ run, screen: "play", result: null });
   },
   startPractice: () => {
     const { setupRank, setupOp, setupGame } = get();
-    set({ run: configPractice(setupRank, setupOp, setupGame), screen: "play", result: null });
+    const run = configPractice(setupRank, setupOp, setupGame);
+    trackPlay(run);
+    set({ run, screen: "play", result: null });
   },
   startFlash: () => {
     const { setupRank, setupOp } = get();
-    set({ run: configFlash(setupRank, setupOp), screen: "flash", result: null });
+    const run = configFlash(setupRank, setupOp);
+    trackPlay(run);
+    set({ run, screen: "flash", result: null });
   },
   finish: (result) => {
     const { save } = get();

@@ -1,20 +1,27 @@
 import { starsFromRun } from "./curriculum";
 import type { SpriteBank } from "./sprites";
-import type { GameId, HudSnapshot, RankId, RunConfig, RunResult } from "./types";
+import {
+  GameId,
+  type HudSnapshot,
+  PlayMode,
+  type RankId,
+  type RunConfig,
+  type RunResult,
+} from "./types";
 
 export const GAMES: { id: GameId; name: string; blurb: string }[] = [
   {
-    id: "alley",
+    id: GameId.Alley,
     name: "Asteroid Alley",
     blurb: "Blast the rock with the right answer. Maps shift as waves climb.",
   },
   {
-    id: "hopper",
+    id: GameId.Hopper,
     name: "Orbit Hopper",
     blurb: "Make the target. Each pad is a different way to get there — 1+3, 2+2, 4+4.",
   },
   {
-    id: "warp",
+    id: GameId.Warp,
     name: "Warp Gates",
     blurb: "Same idea, one shot: pick the expression that makes the target before the tunnel hits.",
   },
@@ -249,7 +256,7 @@ export function emptyHud(): HudSnapshot {
     wave: 1,
     biome: BIOMES[0]!.name,
     banner: null,
-    game: "alley",
+    game: GameId.Alley,
   };
 }
 
@@ -268,13 +275,13 @@ export function buildResult(
   const missionPass = passedAttempt && (config.goal === 0 || correct >= config.goal);
   const endless = config.goal === 0 && config.durationSec === 0;
   const didPass =
-    config.mode === "speed" || config.mode === "practice"
+    config.mode === PlayMode.Speed || config.mode === PlayMode.Practice
       ? correct > 0
       : endless
         ? wave >= 2 || correct >= 4
         : missionPass;
   const stars =
-    config.mode === "mission"
+    config.mode === PlayMode.Mission
       ? starsFromRun(correct, wrong, comboMax, didPass)
       : endless
         ? wave >= 12

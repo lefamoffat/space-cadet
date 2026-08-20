@@ -68,7 +68,7 @@ export function FlashScreen() {
       stars: starsFromRun(correct, wrong, comboMax, passed),
       passed,
       wave: Math.max(1, Math.floor(correct / 4) + 1),
-      game: "alley",
+      game: run.game,
       config: run,
     };
     finish(result);

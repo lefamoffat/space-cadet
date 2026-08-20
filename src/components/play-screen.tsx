@@ -7,7 +7,7 @@ import { gameAudio } from "@/game/audio";
 import type { GameInput } from "@/game/input";
 import { OrbitHopper } from "@/game/orbitHopper";
 import { loadSprites } from "@/game/sprites";
-import type { HudSnapshot, RunConfig, RunResult } from "@/game/types";
+import { GameId, type HudSnapshot, type RunConfig, type RunResult } from "@/game/types";
 import { WarpGates } from "@/game/warpGates";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/store/app";
@@ -32,8 +32,8 @@ function createPlayable(
   onOver: (r: RunResult) => void,
 ): Playable {
   const cfg = { ...run, hints };
-  if (run.game === "hopper") return new OrbitHopper(canvas, sprites, cfg, onHud, onOver);
-  if (run.game === "warp") return new WarpGates(canvas, sprites, cfg, onHud, onOver);
+  if (run.game === GameId.Hopper) return new OrbitHopper(canvas, sprites, cfg, onHud, onOver);
+  if (run.game === GameId.Warp) return new WarpGates(canvas, sprites, cfg, onHud, onOver);
   return new AsteroidAlley(canvas, sprites, cfg, onHud, onOver);
 }
 
@@ -71,14 +71,15 @@ export function PlayScreen() {
         game.setJuice({ shake: settings.shake });
         gameRef.current = game;
         const mq = window.matchMedia(TOUCH_MQ);
-        game.input.setPointerAim(!mq.matches && run.game !== "hopper");
+        game.input.setPointerAim(!mq.matches && run.game !== GameId.Hopper);
         game.start();
         setReady(true);
       })
       .catch((e: unknown) => setErr(e instanceof Error ? e.message : "Could not load flight."));
     const onResize = () => gameRef.current?.resize();
     const mq = window.matchMedia(TOUCH_MQ);
-    const onMq = () => gameRef.current?.input.setPointerAim(!mq.matches && run.game !== "hopper");
+    const onMq = () =>
+      gameRef.current?.input.setPointerAim(!mq.matches && run.game !== GameId.Hopper);
     mq.addEventListener("change", onMq);
     window.addEventListener("resize", onResize);
     const onVis = () => {
@@ -109,7 +110,7 @@ export function PlayScreen() {
   const timerMode = run.durationSec > 0;
   const mission = run.goal > 0;
   const endless = !timerMode && !mission;
-  const action = run.game === "hopper" ? "hop" : run.game === "warp" ? "steer" : "fire";
+  const action = run.game === GameId.Hopper ? "hop" : run.game === GameId.Warp ? "steer" : "fire";
 
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden bg-bg text-fg">

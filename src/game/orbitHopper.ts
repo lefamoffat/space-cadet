@@ -415,7 +415,7 @@ export class OrbitHopper {
       wave: this.wave,
       biome: this.biome.name,
       banner: this.banner,
-      game: "hopper",
+      game: this.config.game,
     });
   }
 

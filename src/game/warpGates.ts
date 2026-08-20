@@ -304,7 +304,7 @@ export class WarpGates {
       wave: this.wave,
       biome: this.biome.name,
       banner: this.banner,
-      game: "warp",
+      game: this.config.game,
     });
   }
 

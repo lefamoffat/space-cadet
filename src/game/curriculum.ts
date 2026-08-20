@@ -1,4 +1,4 @@
-import type { GameId, Mission, Rank, RankId, RunConfig } from "./types";
+import { GameId, type Mission, PlayMode, type Rank, type RankId, type RunConfig } from "./types";
 
 export const RANKS: Rank[] = [
   { id: 1, name: "Cadet", ages: "5–6", blurb: "Sums and take-aways up to 10." },
@@ -22,7 +22,7 @@ export const MISSIONS: Mission[] = [
     rank: 1,
     op: "add",
     goal: 12,
-    game: "alley",
+    game: GameId.Alley,
     blurb: "Add numbers up to 10. Three waves of Asteroid Alley.",
   },
   {
@@ -32,7 +32,7 @@ export const MISSIONS: Mission[] = [
     rank: 1,
     op: "sub",
     goal: 12,
-    game: "alley",
+    game: GameId.Alley,
     blurb: "Subtract without going below zero.",
   },
   {
@@ -42,7 +42,7 @@ export const MISSIONS: Mission[] = [
     rank: 1,
     op: "mixed",
     goal: 12,
-    game: "hopper",
+    game: GameId.Hopper,
     blurb: "Make 5, 8, 10 — hop a different bond each pad.",
   },
   {
@@ -52,7 +52,7 @@ export const MISSIONS: Mission[] = [
     rank: 2,
     op: "add",
     goal: 12,
-    game: "hopper",
+    game: GameId.Hopper,
     blurb: "Number bonds to 20. Every pad is a new way up.",
   },
   {
@@ -62,7 +62,7 @@ export const MISSIONS: Mission[] = [
     rank: 2,
     op: "sub",
     goal: 12,
-    game: "hopper",
+    game: GameId.Hopper,
     blurb: "Subtract within 20. Don't miss the pad.",
   },
   {
@@ -72,7 +72,7 @@ export const MISSIONS: Mission[] = [
     rank: 2,
     op: "mixed",
     goal: 16,
-    game: "warp",
+    game: GameId.Warp,
     blurb: "Bonds both ways through Warp Gates.",
   },
   {
@@ -82,7 +82,7 @@ export const MISSIONS: Mission[] = [
     rank: 3,
     op: "add",
     goal: 12,
-    game: "warp",
+    game: GameId.Warp,
     blurb: "Two-digit addition in the tunnel.",
   },
   {
@@ -92,7 +92,7 @@ export const MISSIONS: Mission[] = [
     rank: 3,
     op: "mul",
     goal: 12,
-    game: "warp",
+    game: GameId.Warp,
     blurb: "Multiply with 1–6. Pick the right gate.",
   },
   {
@@ -102,7 +102,7 @@ export const MISSIONS: Mission[] = [
     rank: 3,
     op: "mixed",
     goal: 16,
-    game: "alley",
+    game: GameId.Alley,
     blurb: "Add, subtract, and early times. Maps will shift.",
   },
   {
@@ -112,7 +112,7 @@ export const MISSIONS: Mission[] = [
     rank: 4,
     op: "mul",
     goal: 16,
-    game: "alley",
+    game: GameId.Alley,
     blurb: "Facts through 12 × 12 in shifting sectors.",
   },
   {
@@ -122,7 +122,7 @@ export const MISSIONS: Mission[] = [
     rank: 4,
     op: "div",
     goal: 16,
-    game: "hopper",
+    game: GameId.Hopper,
     blurb: "Exact division facts on the pads.",
   },
   {
@@ -132,7 +132,7 @@ export const MISSIONS: Mission[] = [
     rank: 4,
     op: "mixed",
     goal: 16,
-    game: "warp",
+    game: GameId.Warp,
     blurb: "All four operations in the tunnel.",
   },
   {
@@ -142,7 +142,7 @@ export const MISSIONS: Mission[] = [
     rank: 5,
     op: "mul",
     goal: 12,
-    game: "alley",
+    game: GameId.Alley,
     blurb: "Two-digit times one-digit. Survive the storm.",
   },
   {
@@ -152,7 +152,7 @@ export const MISSIONS: Mission[] = [
     rank: 5,
     op: "div",
     goal: 12,
-    game: "hopper",
+    game: GameId.Hopper,
     blurb: "Larger exact quotients.",
   },
   {
@@ -162,7 +162,7 @@ export const MISSIONS: Mission[] = [
     rank: 5,
     op: "mixed",
     goal: 16,
-    game: "warp",
+    game: GameId.Warp,
     blurb: "Keep the combo alive through the gates.",
   },
   {
@@ -172,7 +172,7 @@ export const MISSIONS: Mission[] = [
     rank: 6,
     op: "mul",
     goal: 12,
-    game: "alley",
+    game: GameId.Alley,
     blurb: "Bigger products under pressure.",
   },
   {
@@ -182,7 +182,7 @@ export const MISSIONS: Mission[] = [
     rank: 6,
     op: "mixed",
     goal: 12,
-    game: "hopper",
+    game: GameId.Hopper,
     blurb: "Parentheses and mixed expressions.",
   },
   {
@@ -192,7 +192,7 @@ export const MISSIONS: Mission[] = [
     rank: 6,
     op: "mixed",
     goal: 20,
-    game: "warp",
+    game: GameId.Warp,
     blurb: "Everything the academy taught. Five waves.",
   },
 ];
@@ -216,7 +216,7 @@ export function rankById(id: RankId): Rank {
 
 export function configForMission(mission: Mission, hints: boolean): RunConfig {
   return {
-    mode: "mission",
+    mode: PlayMode.Mission,
     missionId: mission.id,
     rank: mission.rank,
     op: mission.op,
@@ -232,10 +232,10 @@ export function configFree(
   rank: RankId,
   op: RunConfig["op"],
   hints: boolean,
-  game: GameId = "alley",
+  game: GameId = GameId.Alley,
 ): RunConfig {
   return {
-    mode: "free",
+    mode: PlayMode.Free,
     rank,
     op,
     goal: 0,
@@ -250,10 +250,10 @@ export function configSpeed(
   rank: RankId,
   op: RunConfig["op"],
   hints: boolean,
-  game: GameId = "alley",
+  game: GameId = GameId.Alley,
 ): RunConfig {
   return {
-    mode: "speed",
+    mode: PlayMode.Speed,
     rank,
     op,
     goal: 0,
@@ -267,10 +267,10 @@ export function configSpeed(
 export function configPractice(
   rank: RankId,
   op: RunConfig["op"],
-  game: GameId = "alley",
+  game: GameId = GameId.Alley,
 ): RunConfig {
   return {
-    mode: "practice",
+    mode: PlayMode.Practice,
     rank,
     op,
     goal: 0,
@@ -283,14 +283,14 @@ export function configPractice(
 
 export function configFlash(rank: RankId, op: RunConfig["op"]): RunConfig {
   return {
-    mode: "flash",
+    mode: PlayMode.Flash,
     rank,
     op,
     goal: 0,
     durationSec: 60,
     lives: 0,
     hints: false,
-    game: "alley",
+    game: GameId.Alley,
   };
 }
 

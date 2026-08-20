@@ -35,6 +35,13 @@ Do not collect a child’s email. Do not put a child’s identity on a public
 board. Guest play with local-only save is the default for a tablet at the
 kitchen table.
 
+## Analytics
+
+Vercel Web Analytics records anonymous page views and play events. Page views
+send the path only. Play events send mode and arcade game only. Query strings,
+hashes, credentials, and `/api` routes are not sent. Do not send email, names,
+user ids, or cadet names.
+
 ## Heatmaps and coaching
 
 GitHub-style activity and Duolingo-style “you are wobbly on 7×8” are the

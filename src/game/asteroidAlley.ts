@@ -383,7 +383,7 @@ export class AsteroidAlley {
       wave: this.wave,
       biome: this.biome.name,
       banner: this.banner,
-      game: "alley",
+      game: this.config.game,
     });
   }
 
