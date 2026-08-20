@@ -1,16 +1,23 @@
+function isHudControl(target: EventTarget | null): boolean {
+  if (target == null || typeof target !== "object") return false;
+  const tag = "tagName" in target ? String((target as { tagName?: string }).tagName) : "";
+  return (
+    tag === "BUTTON" || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "A"
+  );
+}
+
 export class GameInput {
   readonly keys = new Set<string>();
-  pointerX: number | null = null;
   firing = false;
-  pointerAim = true;
+  pointerFire = true;
   private leftHeld = false;
   private rightHeld = false;
   private fireHeld = false;
   private hopHeld = false;
-  private pointing = false;
 
   attach(el: HTMLElement) {
     const down = (e: KeyboardEvent) => {
+      if (isHudControl(e.target)) return;
       this.keys.add(e.code);
       if (["Space", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.code)) {
         e.preventDefault();
@@ -21,56 +28,41 @@ export class GameInput {
     };
     const blur = () => {
       this.keys.clear();
-      this.pointerX = null;
       this.firing = false;
       this.leftHeld = false;
       this.rightHeld = false;
       this.fireHeld = false;
       this.hopHeld = false;
-      this.pointing = false;
     };
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
     window.addEventListener("blur", blur);
-    const move = (e: PointerEvent) => {
-      if (!this.pointerAim || !this.pointing) return;
-      const r = el.getBoundingClientRect();
-      this.pointerX = e.clientX - r.left;
-    };
     const pdown = (e: PointerEvent) => {
-      if (!this.pointerAim) return;
-      this.pointing = true;
+      if (!this.pointerFire) return;
       el.setPointerCapture(e.pointerId);
-      move(e);
       this.firing = true;
     };
     const pup = () => {
-      this.pointing = false;
       this.firing = false;
-      this.pointerX = null;
     };
     el.addEventListener("pointerdown", pdown);
-    el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", pup);
     el.addEventListener("pointercancel", pup);
+    el.addEventListener("lostpointercapture", pup);
     return () => {
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", blur);
       el.removeEventListener("pointerdown", pdown);
-      el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", pup);
       el.removeEventListener("pointercancel", pup);
+      el.removeEventListener("lostpointercapture", pup);
     };
   }
 
-  setPointerAim(on: boolean) {
-    this.pointerAim = on;
-    if (!on) {
-      this.pointerX = null;
-      this.firing = false;
-      this.pointing = false;
-    }
+  setPointerFire(on: boolean) {
+    this.pointerFire = on;
+    if (!on) this.firing = false;
   }
 
   setPad(side: "left" | "right" | "fire" | "hop", held: boolean) {

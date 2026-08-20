@@ -71,7 +71,7 @@ export function PlayScreen() {
         game.setJuice({ shake: settings.shake });
         gameRef.current = game;
         const mq = window.matchMedia(TOUCH_MQ);
-        game.input.setPointerAim(!mq.matches && run.game !== GameId.Hopper);
+        game.input.setPointerFire(!mq.matches && run.game !== GameId.Hopper);
         game.start();
         setReady(true);
       })
@@ -79,7 +79,7 @@ export function PlayScreen() {
     const onResize = () => gameRef.current?.resize();
     const mq = window.matchMedia(TOUCH_MQ);
     const onMq = () =>
-      gameRef.current?.input.setPointerAim(!mq.matches && run.game !== GameId.Hopper);
+      gameRef.current?.input.setPointerFire(!mq.matches && run.game !== GameId.Hopper);
     mq.addEventListener("change", onMq);
     window.addEventListener("resize", onResize);
     const onVis = () => {

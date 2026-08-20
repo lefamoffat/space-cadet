@@ -244,11 +244,6 @@ export class AsteroidAlley {
     this.shipVx = Math.max(-maxV, Math.min(maxV, this.shipVx));
     this.shipX += this.shipVx * dt;
 
-    if (this.input.pointerX != null) {
-      const target = this.input.pointerX;
-      this.shipX += (target - this.shipX) * (1 - Math.exp(-14 * dt));
-    }
-
     const margin = 36;
     this.shipX = Math.max(margin, Math.min(this.w - margin, this.shipX));
 

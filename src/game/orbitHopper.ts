@@ -94,7 +94,7 @@ export class OrbitHopper {
       v: 10 + Math.random() * 28,
     }));
     this.unbind = this.input.attach(this.canvas);
-    this.input.setPointerAim(false);
+    this.input.setPointerFire(false);
     this.nextWave(true);
     this.emitHud();
     this.last = performance.now();

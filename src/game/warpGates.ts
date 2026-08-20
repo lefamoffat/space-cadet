@@ -17,6 +17,7 @@ import { gameAudio } from "./audio";
 import { dealBonds } from "./bonds";
 import { GameInput } from "./input";
 import { Juice } from "./juice";
+import { pickLane } from "./laneHit";
 import { shuffle } from "./rng";
 import type { SpriteBank } from "./sprites";
 import type { HudSnapshot, Problem, RunConfig, RunResult } from "./types";
@@ -211,9 +212,6 @@ export class WarpGates {
     else this.shipVx *= Math.exp(-8 * dt);
     this.shipVx = Math.max(-500, Math.min(500, this.shipVx));
     this.shipX += this.shipVx * dt;
-    if (this.input.pointerX != null) {
-      this.shipX += (this.input.pointerX - this.shipX) * (1 - Math.exp(-12 * dt));
-    }
     this.shipX = Math.max(32, Math.min(this.w - 32, this.shipX));
 
     if (this.row && !this.row.resolved) {
@@ -235,7 +233,7 @@ export class WarpGates {
   private resolve() {
     if (!this.row || this.row.resolved) return;
     this.row.resolved = true;
-    const hit = this.row.gates.find((g) => Math.abs(g.x - this.shipX) <= g.w / 2 + 10);
+    const hit = pickLane(this.shipX, this.row.gates);
     if (hit?.correct) {
       this.combo += 1;
       this.comboMax = Math.max(this.comboMax, this.combo);
@@ -339,9 +337,10 @@ export class WarpGates {
     ctx.globalAlpha = 1;
 
     if (this.row) {
+      const hovered = pickLane(this.shipX, this.row.gates);
       for (const g of this.row.gates) {
         const h = 70;
-        const inside = Math.abs(g.x - this.shipX) <= g.w / 2 + 10;
+        const inside = hovered === g;
         ctx.fillStyle =
           g.correct && this.config.hints
             ? "rgba(94,231,255,0.22)"
