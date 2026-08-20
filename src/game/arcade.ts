@@ -1,6 +1,6 @@
-import type { GameId, HudSnapshot, RankId, RunConfig, RunResult } from "./types";
 import { starsFromRun } from "./curriculum";
 import type { SpriteBank } from "./sprites";
+import type { GameId, HudSnapshot, RankId, RunConfig, RunResult } from "./types";
 
 export const GAMES: { id: GameId; name: string; blurb: string }[] = [
   {

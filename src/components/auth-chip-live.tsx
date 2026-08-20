@@ -1,9 +1,9 @@
+import { Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { ButtonSize, ButtonVariant, buttonVariants } from "@/components/ui/button";
 import { UserButton } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { cn } from "@/lib/utils";
-import { Link } from "@tanstack/react-router";
-import { useEffect } from "react";
 
 export function AuthChipLive({ onReady }: { onReady?: () => void }) {
   const { user, isPending } = useCurrentUserState();

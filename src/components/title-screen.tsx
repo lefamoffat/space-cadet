@@ -1,9 +1,9 @@
-import { Button, ButtonSize, ButtonVariant } from "@/components/ui/button";
-import { AuthChip, Shell } from "@/components/chrome";
-import { gameAudio } from "@/game/audio";
-import { useApp } from "@/store/app";
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
+import { AuthChip, Shell } from "@/components/chrome";
+import { Button, ButtonSize, ButtonVariant } from "@/components/ui/button";
+import { gameAudio } from "@/game/audio";
+import { useApp } from "@/store/app";
 
 export function TitleScreen() {
   const go = useApp((s) => s.go);

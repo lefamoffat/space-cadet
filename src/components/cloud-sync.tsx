@@ -1,7 +1,7 @@
-import { loadCloudProgress, saveRun } from "@/lib/progress";
-import { useCurrentUserState } from "@/lib/auth/use-current-user";
-import { useApp } from "@/store/app";
 import { useEffect, useRef } from "react";
+import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import { loadCloudProgress, saveRun } from "@/lib/progress";
+import { useApp } from "@/store/app";
 
 export default function CloudSync() {
   const result = useApp((s) => s.result);

@@ -1,5 +1,5 @@
-import type { Operation, RankId } from "./types";
 import { pick, randInt, shuffle } from "./rng";
+import type { Operation, RankId } from "./types";
 
 export type Bond = { text: string; value: number; ok: boolean };
 

@@ -1,17 +1,17 @@
-import { gameAudio } from "./audio";
 import {
   BIOMES,
+  type Biome,
+  betweenRound,
   biomeAt,
   buildResult,
   drawBackdrop,
   drawBadge,
+  isWarmup,
+  paceBanner,
   speedMul,
   waveOf,
-  betweenRound,
-  paceBanner,
-  isWarmup,
-  type Biome,
 } from "./arcade";
+import { gameAudio } from "./audio";
 import { dealBonds } from "./bonds";
 import { GameInput } from "./input";
 import { Juice } from "./juice";

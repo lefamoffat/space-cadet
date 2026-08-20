@@ -1,13 +1,13 @@
+import { ArrowLeft, ArrowRight, Gamepad2, Keyboard, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AuthChip, BackRow, Panel, Shell, Stars } from "@/components/chrome";
 import { Button, ButtonSize, ButtonVariant } from "@/components/ui/button";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup } from "@/components/ui/toggle-group";
-import { AuthChip, BackRow, Panel, Shell, Stars } from "@/components/chrome";
 import { GAMES, gameName } from "@/game/arcade";
-import { MISSIONS, RANKS, SECTORS, isUnlocked, missionById } from "@/game/curriculum";
+import { isUnlocked, MISSIONS, missionById, RANKS, SECTORS } from "@/game/curriculum";
 import { getLeaderboard, type LeaderboardRow } from "@/lib/progress";
 import { useApp } from "@/store/app";
-import { ArrowLeft, ArrowRight, Gamepad2, Keyboard, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
 
 const OPS = [
   { id: "add" as const, label: "Add" },

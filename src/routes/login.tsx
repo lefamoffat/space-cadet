@@ -1,9 +1,9 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { type FormEvent, useState } from "react";
 import { Button, ButtonSize, ButtonVariant } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient, authEnabled } from "@/lib/auth/client";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
 
 export const Route = createFileRoute("/login")({ component: Login });
 

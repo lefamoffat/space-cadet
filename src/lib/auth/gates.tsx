@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import { Navigate } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { Avatar, AvatarSize } from "@/components/ui/avatar";
 import { Button, ButtonSize, ButtonVariant } from "@/components/ui/button";
 import { Menu } from "@/components/ui/menu";

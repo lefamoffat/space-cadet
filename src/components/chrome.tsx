@@ -1,7 +1,7 @@
+import { Star } from "lucide-react";
+import { type ComponentType, type ReactNode, useEffect, useState } from "react";
 import { Button, ButtonSize, ButtonVariant } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Star } from "lucide-react";
-import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 
 function AuthSkeleton() {
   return <div className="h-8 w-28 rounded-full bg-surface-2" aria-hidden />;

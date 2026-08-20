@@ -1,16 +1,16 @@
+import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button, ButtonSize, ButtonVariant } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { AsteroidAlley } from "@/game/asteroidAlley";
 import { gameName } from "@/game/arcade";
+import { AsteroidAlley } from "@/game/asteroidAlley";
 import { gameAudio } from "@/game/audio";
 import type { GameInput } from "@/game/input";
 import { OrbitHopper } from "@/game/orbitHopper";
 import { loadSprites } from "@/game/sprites";
 import type { HudSnapshot, RunConfig, RunResult } from "@/game/types";
 import { WarpGates } from "@/game/warpGates";
+import { cn } from "@/lib/utils";
 import { useApp } from "@/store/app";
-import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const TOUCH_MQ = "(max-width: 639px)";
 

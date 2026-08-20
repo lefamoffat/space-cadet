@@ -1,7 +1,7 @@
+import { lazy, Suspense, useEffect } from "react";
 import { TitleScreen } from "@/components/title-screen";
 import { gameAudio } from "@/game/audio";
 import { useApp } from "@/store/app";
-import { lazy, Suspense, useEffect } from "react";
 
 const PlayScreen = lazy(() =>
   import("@/components/play-screen").then((m) => ({ default: m.PlayScreen })),

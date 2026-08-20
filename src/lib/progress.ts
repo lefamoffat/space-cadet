@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
+import { getSql } from "@/lib/db";
 
 export type LeaderboardRow = {
   id: number;

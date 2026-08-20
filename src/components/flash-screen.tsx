@@ -1,11 +1,11 @@
-import { Button, ButtonSize, ButtonVariant } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { gameAudio } from "@/game/audio";
-import { choicesFor, ProblemDealer } from "@/game/problems";
-import { starsFromRun } from "@/game/curriculum";
-import type { Problem, RunResult } from "@/game/types";
-import { useApp } from "@/store/app";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Button, ButtonSize, ButtonVariant } from "@/components/ui/button";
+import { gameAudio } from "@/game/audio";
+import { starsFromRun } from "@/game/curriculum";
+import { choicesFor, ProblemDealer } from "@/game/problems";
+import type { Problem, RunResult } from "@/game/types";
+import { cn } from "@/lib/utils";
+import { useApp } from "@/store/app";
 
 export function FlashScreen() {
   const run = useApp((s) => s.run);

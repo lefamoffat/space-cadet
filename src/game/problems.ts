@@ -1,5 +1,5 @@
-import type { Operation, Problem, RankId } from "./types";
 import { cycleBag, pick, randInt, shuffle, uniqueNearby } from "./rng";
+import type { Operation, Problem, RankId } from "./types";
 
 const MUL_TABLE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 

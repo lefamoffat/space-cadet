@@ -1,21 +1,21 @@
-import { gameAudio } from "./audio";
-import { ProblemDealer } from "./problems";
 import {
   BIOMES,
+  type Biome,
+  betweenRound,
   biomeAt,
   buildResult,
   drawBackdrop,
   drawBadge,
+  paceBanner,
+  reactionSec,
   rockCount,
   speedMul,
   waveOf,
-  reactionSec,
-  betweenRound,
-  paceBanner,
-  type Biome,
 } from "./arcade";
+import { gameAudio } from "./audio";
 import { GameInput } from "./input";
 import { Juice } from "./juice";
+import { ProblemDealer } from "./problems";
 import { scatterAlong, shuffle } from "./rng";
 import type { SpriteBank } from "./sprites";
 import type { HudSnapshot, Problem, RunConfig, RunResult } from "./types";

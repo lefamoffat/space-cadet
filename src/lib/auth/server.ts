@@ -3,9 +3,10 @@
  * Email/password is the sign-in method. Sessions persist in Postgres when
  * DATABASE_URL is set, otherwise in the embedded PGLite database.
  */
+
+import { randomBytes } from "node:crypto";
 import { betterAuth } from "better-auth";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
-import { randomBytes } from "node:crypto";
 import { Pool } from "pg";
 import { ensureDbReady, getPglite } from "../db";
 import { emailAndPasswordEnabled } from "./email-password";
