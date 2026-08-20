@@ -34,11 +34,24 @@ export default defineConfig(({ command, isPreview }) => ({
     port: 4173,
   },
   resolve: { tsconfigPaths: true },
+  environments: {
+    ssr: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: false,
+          },
+        },
+      },
+    },
+  },
   plugins: [
     pgliteBootstrapPlugin(),
     tailwindcss(),
     tanstackStart(),
-    ...(command === "build" || isPreview ? [nitro({ preset: "vercel" })] : []),
+    ...(command === "build" || isPreview
+      ? [nitro({ preset: "vercel", inlineDynamicImports: true })]
+      : []),
     viteReact(),
   ],
 }));
