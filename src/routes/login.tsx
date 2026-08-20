@@ -64,7 +64,8 @@ function Login() {
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">Star Cadet</p>
           <h1 className="mt-2 font-display text-3xl">{isSignUp ? "Create account" : "Sign in"}</h1>
           <p className="mt-2 text-sm text-muted">
-            Save campaign stars and post scores to the academy board. Play as a guest any time.
+            Sign-in is free. Save campaign stars and post scores to the academy board. Play as a
+            guest any time.
           </p>
         </div>
         {authEnabled ? (

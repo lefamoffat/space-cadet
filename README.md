@@ -4,6 +4,9 @@ A space arcade that teaches math from counting to mixed operations. Campaign
 progress saves in the browser. Sign in with email to sync stars and post scores
 to the academy board.
 
+**Play is free.** Policy: [`docs/ethics.md`](docs/ethics.md),
+[`docs/monetization.md`](docs/monetization.md).
+
 ## Requirements
 
 - Node 24

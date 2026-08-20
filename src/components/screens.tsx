@@ -6,6 +6,7 @@ import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { GAMES, gameName } from "@/game/arcade";
 import { isUnlocked, MISSIONS, missionById, RANKS, SECTORS } from "@/game/curriculum";
+import { ACADEMY } from "@/lib/academy";
 import { getLeaderboard, type LeaderboardRow } from "@/lib/progress";
 import { useApp } from "@/store/app";
 
@@ -277,6 +278,14 @@ export function HowScreen() {
             Cadet starts with sums to 10. Admiral ends with mixed operations, decimals, and order of
             operations. Rank is the ceiling — waves still ease you in before they get mean.
           </p>
+        </Panel>
+        <Panel>
+          <h2 className="font-extrabold text-fg">The academy is free</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-4">
+            {ACADEMY.pledges.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
         </Panel>
       </div>
       <Button className="mt-6 w-full" onClick={() => go("hub")}>
