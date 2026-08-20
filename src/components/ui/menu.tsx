@@ -1,5 +1,5 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { cn } from "@/lib/utils";
+import { cn, focusRing } from "@/lib/utils";
 
 function MenuRoot(props: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="menu" {...props} />;
@@ -41,7 +41,8 @@ function MenuItem({ className, ...props }: MenuPrimitive.Item.Props) {
     <MenuPrimitive.Item
       data-slot="menu-item"
       className={cn(
-        "flex min-h-10 cursor-default items-center rounded-[var(--radius-sm)] px-3 text-sm text-fg outline-none select-none data-highlighted:bg-surface-2 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "flex min-h-10 cursor-default items-center rounded-[var(--radius-sm)] px-3 text-sm text-fg select-none data-highlighted:bg-surface-2 data-disabled:pointer-events-none data-disabled:opacity-50",
+        focusRing,
         className,
       )}
       {...props}

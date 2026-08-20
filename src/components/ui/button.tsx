@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { cn, focusRing } from "@/lib/utils";
 
 export enum ButtonVariant {
   Primary = "primary",
@@ -17,7 +17,10 @@ export enum ButtonSize {
 }
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-[var(--radius-md)] font-sans font-bold text-sm tracking-wide transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  cn(
+    "inline-flex shrink-0 items-center justify-center gap-2 rounded-[var(--radius-md)] font-sans font-bold text-sm tracking-wide transition-[transform,color,background-color] select-none disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    focusRing,
+  ),
   {
     variants: {
       variant: {
