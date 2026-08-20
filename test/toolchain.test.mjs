@@ -31,3 +31,36 @@ test("Biome is the formatter and linter", () => {
   const biome = JSON.parse(readFileSync(join(root, "biome.json"), "utf8"));
   assert.equal(biome.assist?.actions?.source?.organizeImports, "on");
 });
+
+test("test script runs every *.test.mjs, not a hardcoded list", () => {
+  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const script = String(pkg.scripts?.test ?? "");
+  assert.match(script, /node --test/);
+  assert.match(script, /test\/\*\*\/\*\.test\.mjs/);
+  assert.equal(script.includes("login-contract.test.mjs"), false);
+});
+
+test("CI runs lint, test, and typecheck", () => {
+  const workflow = join(root, ".github/workflows/ci.yml");
+  assert.equal(existsSync(workflow), true);
+  const yml = readFileSync(workflow, "utf8");
+  assert.match(yml, /pnpm lint/);
+  assert.match(yml, /pnpm test/);
+  assert.match(yml, /pnpm typecheck/);
+});
+
+test("pre-commit runs biome check on staged files", () => {
+  const hook = join(root, ".githooks/pre-commit");
+  assert.equal(existsSync(hook), true);
+  assert.match(readFileSync(hook, "utf8"), /biome check --staged/);
+  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  assert.match(String(pkg.scripts?.prepare ?? ""), /core\.hooksPath/);
+});
+
+test("VS Code formats CSS and JSON with Biome", () => {
+  const settings = JSON.parse(readFileSync(join(root, ".vscode/settings.json"), "utf8"));
+  assert.equal(settings["[css]"]?.["editor.defaultFormatter"], "biomejs.biome");
+  assert.equal(settings["[json]"]?.["editor.defaultFormatter"], "biomejs.biome");
+  assert.equal(settings["[jsonc]"]?.["editor.defaultFormatter"], "biomejs.biome");
+  assert.equal(JSON.stringify(settings).includes("kabu"), false);
+});

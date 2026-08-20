@@ -9,7 +9,7 @@ to the academy board.
 - Node 24
 - pnpm 11
 - TypeScript 7 (`tsc`). The `typescript` package is the 6.x API because TypeScript 7 has no compiler API yet.
-- Biome (format + lint)
+- Biome (`pnpm lint` / `pnpm format` run `biome check`, including import sort)
 
 ## Run
 
@@ -19,6 +19,8 @@ pnpm dev
 ```
 
 Open the URL Vite prints (default `http://localhost:5173`).
+
+`pnpm install` points git at `.githooks/` so pre-commit runs `biome check` on staged files.
 
 ```sh
 pnpm test

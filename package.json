@@ -14,9 +14,10 @@
     "db:migrate": "node scripts/migrate.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test test/login-contract.test.mjs test/toolchain.test.mjs test/ui-base.test.mjs",
+    "test": "node --test test/**/*.test.mjs",
     "lint": "biome check .",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
